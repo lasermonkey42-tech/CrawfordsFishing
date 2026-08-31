@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crawford's Fishing — Website &amp; Booking Review</title>
+  <meta name="description" content="Plain-English review of crawfordsfishing.com: why online bookings may have slowed, and a step-by-step plan to fix it. Advice only — nothing has been changed yet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --water: #0c3d4c;
+      --water-deep: #072a35;
+      --water-mid: #1a5a6e;
+      --foam: #e8f2f4;
+      --sand: #f4efe6;
+      --ink: #142428;
+      --muted: #4a6068;
+      --line: #c5d5da;
+      --accent: #c45c26;
+      --accent-dark: #9a4518;
+      --ok: #1f6b4a;
+      --warn: #8a5a10;
+      --max: 42rem;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #d7ebef 0%, transparent 55%),
+        radial-gradient(900px 400px at 100% 0%, #efe4d4 0%, transparent 50%),
+        var(--sand);
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 52rem);
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+
+    header.hero {
+      padding: 2.25rem 0 1.75rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--water-mid);
+      margin-bottom: 0.75rem;
+    }
+
+    h1, h2, h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--water-deep);
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      margin: 0 0 0.75rem;
+      max-width: 18ch;
+    }
+
+    .lede {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 36rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .banner {
+      background: var(--water);
+      color: var(--foam);
+      padding: 0.9rem 1.1rem;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+    .banner strong { color: #fff; }
+
+    nav.toc {
+      margin: 2rem 0;
+      padding: 1.1rem 1.2rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    nav.toc p {
+      margin: 0 0 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    nav.toc ol {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc a {
+      color: var(--water);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    nav.toc a:hover { border-bottom-color: var(--accent); color: var(--accent-dark); }
+
+    section {
+      margin: 2.75rem 0;
+      max-width: var(--max);
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin: 0 0 0.85rem;
+      padding-top: 0.5rem;
+    }
+    h3 {
+      font-size: 1.15rem;
+      margin: 1.6rem 0 0.5rem;
+    }
+
+    p { margin: 0 0 1rem; }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+    li { margin-bottom: 0.45rem; }
+
+    .why-grid {
+      display: grid;
+      gap: 0.85rem;
+      margin: 1.25rem 0;
+    }
+    @media (min-width: 640px) {
+      .why-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .why-item {
+      background: #fff;
+      border-left: 3px solid var(--water-mid);
+      padding: 0.85rem 1rem;
+    }
+    .why-item strong {
+      display: block;
+      font-family: Fraunces, Georgia, serif;
+      color: var(--water-deep);
+      margin-bottom: 0.25rem;
+    }
+    .why-item span { color: var(--muted); font-size: 0.95rem; }
+
+    .hit {
+      counter-reset: hit;
+      list-style: none;
+      padding: 0;
+      margin: 1.25rem 0;
+    }
+    .hit > li {
+      counter-increment: hit;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1rem 1.1rem 1rem 3.25rem;
+      position: relative;
+      margin-bottom: 0.75rem;
+    }
+    .hit > li::before {
+      content: counter(hit);
+      position: absolute;
+      left: 0.9rem;
+      top: 1rem;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      background: var(--water);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .hit h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+    }
+    .hit p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: 2px;
+      margin-bottom: 0.4rem;
+    }
+    .tag-now { background: #fde8dc; color: var(--accent-dark); }
+    .tag-soon { background: #e4eef1; color: var(--water); }
+    .tag-later { background: #eee; color: #555; }
+
+    .phase {
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+      margin-top: 1.75rem;
+    }
+    .phase-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: -0.35rem 0 0.75rem;
+    }
+    .steps {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1rem 1.15rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .steps ol { margin-bottom: 0; }
+    .check {
+      color: var(--ok);
+      font-size: 0.9rem;
+      margin: 0.35rem 0 0;
+    }
+    .gate {
+      color: var(--warn);
+      font-size: 0.9rem;
+      margin: 0.35rem 0 0;
+    }
+
+    .ask-box {
+      background: var(--foam);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1.15rem 1.25rem;
+    }
+    .ask-box ol { margin-bottom: 0; }
+
+    .dont {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 1rem 1.15rem;
+      border-radius: 4px;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--water); }
+
+    .order {
+      list-style: none;
+      padding: 0;
+      counter-reset: ord;
+    }
+    .order li {
+      counter-increment: ord;
+      padding: 0.55rem 0 0.55rem 2.5rem;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+    }
+    .order li:last-child { border-bottom: 0; }
+    .order li::before {
+      content: counter(ord);
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: Fraunces, Georgia, serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Client review · August 2026</p>
+      <h1>Crawford's Fishing website &amp; booking review</h1>
+      <p class="lede">
+        A plain-English look at <strong>crawfordsfishing.com</strong>: why online bookings may have slowed down, and a clear plan to fix it.
+      </p>
+      <p class="banner">
+        <strong>This is advice only.</strong>
+        Nothing on the live website, Google listing, or booking tools has been changed yet. This page is for you to read, mark up, and decide what to do next.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#summary">The short version</a></li>
+        <li><a href="#why">Why bookings may have fallen</a></li>
+        <li><a href="#hitlist">Priority hit list</a></li>
+        <li><a href="#plan">Step-by-step fix plan</a></li>
+        <li><a href="#order">Suggested order (first 30 days)</a></li>
+        <li><a href="#avoid">What not to bother with</a></li>
+        <li><a href="#questions">Questions we need from you</a></li>
+      </ol>
+    </nav>
+
+    <section id="summary">
+      <h2>The short version</h2>
+      <p>
+        Justin’s guiding and photos still look strong. The website feels older than the competition.
+        People who search “Lake Fork fishing guide” now often see Google’s own answer box and guides who let you
+        <strong>pick a date and pay a deposit online</strong>. Crawford’s site mostly asks visitors to fill a form, email, or call — then wait.
+      </p>
+      <p>
+        Google also favors businesses that look <strong>active and consistent</strong>: one phone number everywhere,
+        a solid Google Business listing, recent reviews, and fresh fishing reports. The site’s fishing reports stop in
+        <strong>2019</strong>, and business details don’t all match. That combination can quietly cut both search traffic and bookings.
+      </p>
+    </section>
+
+    <section id="why">
+      <h2>Why bookings may have fallen</h2>
+      <div class="why-grid">
+        <div class="why-item">
+          <strong>Harder to finish a booking</strong>
+          <span>Other guides use calendars and online deposits. Your “Book Now” still leads to a contact form / phone / email.</span>
+        </div>
+        <div class="why-item">
+          <strong>Site looks quiet</strong>
+          <span>Fishing reports haven’t been updated since 2019. Visitors (and Google) wonder if you’re still taking trips.</span>
+        </div>
+        <div class="why-item">
+          <strong>Mixed business details</strong>
+          <span>More than one phone number appears, and the map data behind the site doesn’t point cleanly at Lake Fork / Yantis.</span>
+        </div>
+        <div class="why-item">
+          <strong>Google search changed</strong>
+          <span>In 2025–2026 Google often answers questions itself and leans on Google Maps profiles, reviews, and clear facts — not just a pretty homepage.</span>
+        </div>
+      </div>
+      <p>
+        Pricing looks competitive with other Lake Fork guides. This does not look like a “you’re too expensive” problem.
+        It’s mostly <strong>trust + ease of booking + looking open for business</strong>.
+      </p>
+    </section>
+
+    <section id="hitlist">
+      <h2>Priority hit list</h2>
+      <p>Do these in roughly this order. Plain English. No jargon required.</p>
+
+      <ol class="hit">
+        <li>
+          <span class="tag tag-now">Do first</span>
+          <h3>Use one phone number and one email everywhere</h3>
+          <p>Right now more than one number shows up. Pick the phone Justin actually answers. Put that same number on the website, Google listing, Facebook, and emails. Same idea for email and address.</p>
+        </li>
+        <li>
+          <span class="tag tag-now">Do first</span>
+          <h3>Fix the Google Business Profile (Maps listing)</h3>
+          <p>Make sure the listing is claimed, the pin is on Lake Fork / Yantis (not somewhere random), categories and services are filled in, and there are fresh photos. Post something every week. This is how a lot of local customers find guides now.</p>
+        </li>
+        <li>
+          <span class="tag tag-now">Do first</span>
+          <h3>Ask for Google reviews after every trip</h3>
+          <p>Send a short text with a review link the same day. Reply to every review. Steady new reviews beat a pile of old ones.</p>
+        </li>
+        <li>
+          <span class="tag tag-now">Do first</span>
+          <h3>Let people book a date and pay the deposit online</h3>
+          <p>Add a calendar tool (like Square) on the Book page, and/or list on FishingBooker. Keep phone booking — just stop making online bookers wait for a reply to finish.</p>
+        </li>
+        <li>
+          <span class="tag tag-soon">Next</span>
+          <h3>Post a real fishing report this month — then keep going</h3>
+          <p>Short is fine. Written by Justin. What lake, what worked, what’s biting. Two to four times a month in season. Don’t hire someone to flood the site with fake “blog SEO” articles — Google penalizes that kind of junk now.</p>
+        </li>
+        <li>
+          <span class="tag tag-soon">Next</span>
+          <h3>Make page titles and the homepage clearer</h3>
+          <p>When someone googles, the blue title should say you’re a Lake Fork (and Falcon) bass guide — not only “Crawford’s Fishing.” On a phone, Book and Call should be easy to tap with no cut-off buttons.</p>
+        </li>
+        <li>
+          <span class="tag tag-soon">Next</span>
+          <h3>Simplify rates and cancel rules</h3>
+          <p>Prices and what’s included near the top. One clear deposit / cancel policy (Lake Fork and Falcon rules differ today and that’s confusing).</p>
+        </li>
+        <li>
+          <span class="tag tag-later">Also helps</span>
+          <h3>Refresh photos, FAQ, and social</h3>
+          <p>Newer catch photos, updated license/cost answers in the FAQ, weekly Facebook or Instagram posts so the business looks alive.</p>
+        </li>
+        <li>
+          <span class="tag tag-later">Business ideas</span>
+          <h3>Beyond the website</h3>
+          <p>Partner with a lodge for a “room + guide” weekend, sell gift certificates, text past clients when spring dates open, leave cards at marinas, and film short catch clips with a link to book.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="plan">
+      <h2>Step-by-step fix plan</h2>
+      <p>
+        Below is the full walkthrough. You can hand pieces to whoever runs the Squarespace site and Google listing.
+        Still advice only — nothing has been implemented.
+      </p>
+
+      <div class="phase" id="phase-a">
+        <h3>Phase A — Lock the facts <span class="phase-meta">(about 1–2 days)</span></h3>
+        <p><strong>A1. Pick the official details</strong></p>
+        <div class="steps">
+          <ol>
+            <li>Choose one phone: either <strong>972-765-9844</strong> or <strong>903-330-6648</strong> (whichever Justin answers).</li>
+            <li>Choose one email (ideally something like book@crawfordsfishing.com later; Yahoo is fine for now if needed).</li>
+            <li>Decide what address Google may show (home if you’re comfortable, or “serving Lake Fork / Yantis” style service area).</li>
+            <li>Write those three things on one note and use <em>only</em> that note from now on.</li>
+          </ol>
+          <p class="check">Done when: website, Google listing, and Facebook all show the same phone.</p>
+        </div>
+
+        <p><strong>A2. Update Squarespace business info and map</strong></p>
+        <div class="steps">
+          <ol>
+            <li>In Squarespace, open Settings → Business Information.</li>
+            <li>Enter the official phone, email, and address.</li>
+            <li>Move the map pin to Yantis / Lake Fork, Texas (not Pennsylvania or another wrong place).</li>
+            <li>Set hours to something honest (for example “by appointment”).</li>
+            <li>Save and check the live Contact / Book page on your phone.</li>
+          </ol>
+        </div>
+
+        <p><strong>A3. Remove the old phone everywhere</strong></p>
+        <div class="steps">
+          <ol>
+            <li>Search the site for the phone number you retired.</li>
+            <li>Update the site description / SEO blurb so it only lists the keeper phone.</li>
+            <li>Check footers, FAQ, and captain page.</li>
+          </ol>
+          <p class="check">Done when: searching the old number on the site finds nothing.</p>
+        </div>
+      </div>
+
+      <div class="phase" id="phase-b">
+        <h3>Phase B — Google listing &amp; reviews <span class="phase-meta">(about days 2–5)</span></h3>
+        <p><strong>B1. Claim the Google Business Profile</strong></p>
+        <div class="steps">
+          <ol>
+            <li>Go to Google Business Profile on Justin’s Google account.</li>
+            <li>Find the existing Crawford’s Fishing listing if there is one — don’t create a second copy.</li>
+            <li>Finish verification (postcard, phone, or video — whatever Google asks).</li>
+          </ol>
+          <p class="gate">Important: two listings split your reviews and confuse Google. Search Maps first.</p>
+        </div>
+
+        <p><strong>B2. Fill the profile completely</strong></p>
+        <div class="steps">
+          <ol>
+            <li>Set the most accurate category (fishing guide / charter).</li>
+            <li>Add services: full day, half day, Falcon trips, tournament pre-fish if offered.</li>
+            <li>Write a short description in Justin’s voice; include Lake Fork, Falcon, and the one phone once.</li>
+            <li>Upload 10+ recent photos (boat, fish, Justin, happy clients with permission).</li>
+            <li>Add prices that match the website.</li>
+            <li>Turn on messaging only if someone will answer the same day.</li>
+            <li>Add a few Q&amp;A answers yourself (license, deposit, what’s included).</li>
+          </ol>
+        </div>
+
+        <p><strong>B3. Review habit</strong></p>
+        <div class="steps">
+          <ol>
+            <li>Copy the “Ask for reviews” link from Google.</li>
+            <li>After each trip, text: thanks + that link.</li>
+            <li>Reply to every review within a couple of days.</li>
+          </ol>
+          <p class="gate">Don’t buy reviews or trade discounts for five stars — that can get the listing in trouble.</p>
+        </div>
+
+        <p><strong>B4. Google Search Console (optional but smart)</strong></p>
+        <div class="steps">
+          <ol>
+            <li>Add crawfordsfishing.com and verify ownership.</li>
+            <li>Submit the sitemap: https://crawfordsfishing.com/sitemap.xml</li>
+            <li>After big page edits, use “Request indexing” on Home, Book, and Rates.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="phase" id="phase-c">
+        <h3>Phase C — Make online booking actually finish <span class="phase-meta">(about days 3–10)</span></h3>
+        <p>This is usually the biggest booking fix.</p>
+        <p><strong>C1. Pick a path</strong></p>
+        <div class="steps">
+          <ul>
+            <li><strong>Square Appointments (or similar)</strong> on your own Book page — best if people already find you but don’t finish.</li>
+            <li><strong>FishingBooker</strong> — best if you want to show up where anglers compare guides (there is a fee).</li>
+            <li><strong>Both</strong> — fine only if Justin will keep both calendars updated.</li>
+          </ul>
+        </div>
+
+        <p><strong>C2. If you use Square (owned booking)</strong></p>
+        <div class="steps">
+          <ol>
+            <li>Create services that match your rates (half day, full day, Falcon, extra person).</li>
+            <li>Turn on a <strong>$150 deposit</strong> at booking; say when the balance is due.</li>
+            <li>Connect Justin’s calendar and block days off.</li>
+            <li>Write one clear cancel policy (combine Lake Fork + Falcon into language people can understand).</li>
+            <li>Put the booking calendar near the top of the Book page. Keep the old form as a backup only.</li>
+            <li>Point every “Book Now” button to that page.</li>
+            <li>Run a test booking with a real card, then refund it.</li>
+          </ol>
+          <p class="gate">Don’t advertise “Book online” on Google until the test booking works.</p>
+        </div>
+
+        <p><strong>C3. If you use FishingBooker</strong></p>
+        <div class="steps">
+          <ol>
+            <li>Create the captain profile with matching rates and fresh photos.</li>
+            <li>Keep the calendar in sync with Square / Justin’s real schedule.</li>
+            <li>Answer marketplace messages quickly.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="phase" id="phase-d">
+        <h3>Phase D — Clearer website pages <span class="phase-meta">(about days 5–14)</span></h3>
+        <p><strong>D1. Page titles</strong> — In each page’s SEO settings, use titles like “Lake Fork Bass Fishing Guide | Crawford’s Fishing” and “Book a Lake Fork Fishing Trip | …” so Google results explain what you do.</p>
+        <p><strong>D2. Homepage</strong> — Say you’re a Lake Fork &amp; Falcon bass guide up top. On a phone, Book and Call must be fully visible.</p>
+        <p><strong>D3. Rates pages</strong> — Prices first, what’s included, deposit, then cancel rules, then a Book button.</p>
+        <p><strong>D4. FAQ</strong> — Short answers for license, gear, lodging, meet-up, weather days, deposit. Update license prices from the current Texas Parks &amp; Wildlife site.</p>
+        <p><strong>D5. Photos</strong> — Rename/alt-describe pictures in plain words (“Guest with largemouth bass on Lake Fork”) and put the newest photos first in the gallery.</p>
+      </div>
+
+      <div class="phase" id="phase-e">
+        <h3>Phase E — Show you’re still on the water <span class="phase-meta">(start week 2, then ongoing)</span></h3>
+        <div class="steps">
+          <ol>
+            <li>Publish one fishing report this month (even a few paragraphs).</li>
+            <li>Sign it as Justin; show the date.</li>
+            <li>Aim for a few per month in season; fewer in the off-season.</li>
+            <li>End each report with how to book.</li>
+            <li>Share it on Facebook / Google posts.</li>
+          </ol>
+          <p class="gate">Real boat notes beat a stack of AI-written articles. Google’s newer rules punish spammy filler.</p>
+        </div>
+      </div>
+
+      <div class="phase" id="phase-f">
+        <h3>Phase F — Extra business ideas <span class="phase-meta">(weeks 2–6, as time allows)</span></h3>
+        <ul>
+          <li>Weekly catch photo or short video on Instagram / Facebook.</li>
+          <li>Leave cards at lodges and marinas listed on your FAQ.</li>
+          <li>One friendly text to past clients when spring dates open.</li>
+          <li>Gift certificates for holidays / Father’s Day.</li>
+          <li>A simple “DFW weekend” note: where to stay + book the guide.</li>
+        </ul>
+      </div>
+
+      <div class="phase" id="phase-g">
+        <h3>Phase G — Keep score <span class="phase-meta">(set up day 1; review at day 30)</span></h3>
+        <div class="steps">
+          <p>Each week jot down:</p>
+          <ul>
+            <li>Calls from Google</li>
+            <li>Website form messages</li>
+            <li>Online calendar / FishingBooker bookings</li>
+            <li>New Google reviews</li>
+            <li>Whether a fishing report went up</li>
+          </ul>
+          <p>At day 30: if people visit but don’t book → fix booking. If almost nobody visits → lean on Google listing, reports, and FishingBooker.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <h2>Suggested order for the first 30 days</h2>
+      <ol class="order">
+        <li>One phone, one email, fix the map pin</li>
+        <li>Complete Google Business Profile + weekly posts</li>
+        <li>Start asking for Google reviews after every trip</li>
+        <li>Turn on online calendar + deposit (test it)</li>
+        <li>Publish the first new fishing report</li>
+        <li>Update homepage titles, rates clarity, and FAQ</li>
+      </ol>
+    </section>
+
+    <section id="avoid">
+      <h2>What not to bother with</h2>
+      <div class="dont">
+        <ul>
+          <li>Stuffing “Lake Fork guide” into every sentence on every page</li>
+          <li>Buying random website links</li>
+          <li>Paying for hundreds of AI blog posts</li>
+          <li>Rebuilding the whole site before fixing phone details and booking</li>
+        </ul>
+        <p style="margin:0.75rem 0 0;color:var(--muted);font-size:0.95rem;">
+          Today Google rewards clear facts, real experience, fresh activity, and easy booking more than old “SEO tricks.”
+        </p>
+      </div>
+    </section>
+
+    <section id="questions">
+      <h2>Questions we need from you</h2>
+      <div class="ask-box">
+        <p>Before anyone starts making changes, please answer:</p>
+        <ol>
+          <li>Which phone number should be the only public number?</li>
+          <li>Do you want Square (on your site), FishingBooker, or both first?</li>
+          <li>Did bookings drop more on <strong>phone calls</strong>, <strong>website forms</strong>, or both?</li>
+          <li>Is it okay to show a precise address on Google, or only a service area (Lake Fork / Yantis)?</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Prepared for Crawford’s Fishing (Justin Crawford) · Review of crawfordsfishing.com · August 2026
+      </p>
+      <p>
+        Status: <strong>recommendations only</strong> — no live changes made in this round.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
